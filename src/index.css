@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-midnight: #090609;
+  --color-obsidian: #110a11;
+  --color-burgundy: #280e19;
+  --color-wine: #3d1424;
+  --color-champagne: #e3c088;
+  --color-champagne-soft: #f2d9ad;
+  --color-blush: #e5a9b4;
+  --color-ivory: #faf3eb;
+  --color-sand: #cbb8b2;
+}
+
+@layer base {
+  html {
+    background-color: #090609;
+    color: #faf3eb;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #090609;
+    color: #faf3eb;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  blockquote {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid rgba(227, 192, 136, 0.78);
+    outline-offset: 3px;
+  }
+}
+
+/* Soft glass surface for romantic dark panels */
+.glass-veil {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 13, 21, 0.56) 0%,
+    rgba(13, 8, 13, 0.68) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(227, 192, 136, 0.16);
+}
+
+/* Subtle champagne text radiance (compositor-friendly text-shadow) */
+.champagne-glow {
+  text-shadow:
+    0 0 28px rgba(227, 192, 136, 0.38),
+    0 0 68px rgba(227, 192, 136, 0.18),
+    0 0 120px rgba(186, 94, 114, 0.14);
+}
+
+.blush-heart-glow {
+  filter: drop-shadow(0 0 18px rgba(229, 169, 180, 0.55))
+    drop-shadow(0 0 42px rgba(227, 192, 136, 0.25));
+}
+
+.hairline-gold {
+  background: linear-gradient(
+    90deg,
+    rgba(227, 192, 136, 0) 0%,
+    rgba(227, 192, 136, 0.42) 50%,
+    rgba(227, 192, 136, 0) 100%
+  );
+}
+
+/* Force tall baseline-aligned lining numerals on Cormorant Garamond dates & countdown */
+.serif-lining {
+  font-variant-numeric: lining-nums tabular-nums;
+}
