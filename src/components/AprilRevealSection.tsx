@@ -16,7 +16,7 @@ export function AprilRevealSection({ nowMs }: AprilRevealSectionProps) {
     offset: ['start end', 'end start'],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-2.5%', '2.5%']);
   const dateScale = useTransform(scrollYProgress, [0.1, 0.5], [0.94, 1.02]);
   const elapsedDays = daysSinceApril20(nowMs);
 
@@ -100,25 +100,25 @@ export function AprilRevealSection({ nowMs }: AprilRevealSectionProps) {
           <div className="hairline-gold mt-10 h-px w-32 sm:w-48" aria-hidden="true" />
         </motion.div>
 
-        {/* Emotional prose paired with Moody Fine-Art Rose Petal photograph */}
+        {/* Emotional prose paired with her personal photo */}
         <div className="mt-14 grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.95, ease: EASE_CINEMATIC }}
-            className="relative overflow-hidden rounded-2xl border border-[#E3C088]/15 bg-[#12080E] lg:col-span-6"
+            className="relative overflow-hidden rounded-2xl border border-[#E3C088]/20 bg-[#12080E] lg:col-span-6"
           >
             <motion.img
               style={{ y: imageY }}
               src={STORY_IMAGES.aprilRose}
-              alt="Soft blush rose petals resting on dark silk illuminated by warm candlelight"
+              alt="A playful close-up photo of my favorite person"
               referrerPolicy="no-referrer"
-              className="h-full w-full scale-110 object-cover aspect-[4/3] lg:aspect-auto"
+              className="h-full w-full scale-105 object-cover object-center aspect-[4/3] lg:aspect-auto"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090609]/65 via-transparent to-[#090609]/15"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090609]/40 via-transparent to-[#090609]/10"
             />
           </motion.div>
 

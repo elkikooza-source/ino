@@ -1,6 +1,6 @@
 export const STORY_IMAGES = {
   midnightSky: '/src/assets/images/midnight_sky_backdrop_1798626333802.jpg',
-  aprilRose: '/src/assets/images/april_rose_silk_1798626333420.jpg',
+  aprilRose: '/assets/aistudio/IMG_1731_still_6e0d6760.jpeg',
   champagneLights: '/src/assets/images/champagne_night_lights_1798626333353.jpg',
 } as const;
 
